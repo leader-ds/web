@@ -1,0 +1,14 @@
+# MB2001 — Content folders
+# Serve JSON and Markdown with UTF-8 charset
+<IfModule mod_mime.c>
+    AddCharset UTF-8 .json .md .txt
+    AddType application/json .json
+    AddType text/plain .md
+</IfModule>
+# Disable directory listing
+Options -Indexes
+# Block direct PHP execution in content folders
+<FilesMatch "\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

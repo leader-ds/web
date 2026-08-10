@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Bali Károly",
+        "title_hu": "Ügyvezető Igazgató",
+        "title_en": "Managing Director",
+        "bio_hu": "Az MB 2001 Kft. operatív és stratégiai irányítása. Kiterjedt olajipari és üzleti tapasztalat.",
+        "bio_en": "Operational and strategic management of MB 2001 Ltd. Extensive oilfield and business experience.",
+        "email": "info@mbrt.hu",
+        "icon": "fa-user-tie",
+        "order": 1
+    },
+    {
+        "name": "Takács Dániel",
+        "title_hu": "Pénzügyi Igazgató",
+        "title_en": "Finance Manager",
+        "bio_hu": "Pénzügyi tervezés, kontrolling és a cégcsoport szintű pénzügyi riportálás felügyelete.",
+        "bio_en": "Financial planning, controlling and oversight of group-level financial reporting.",
+        "email": "info@mbrt.hu",
+        "icon": "fa-chart-line",
+        "order": 2
+    },
+    {
+        "name": "Nádor László",
+        "title_hu": "Műszaki Igazgató",
+        "title_en": "Operations Manager",
+        "bio_hu": "Fúrási és kútjavítási tevékenységek műszaki felügyelete, berendezéspark fejlesztése.",
+        "bio_en": "Technical supervision of drilling and workover operations, fleet development and modernisation.",
+        "email": "info@mbrt.hu",
+        "icon": "fa-cogs",
+        "order": 3
+    },
+    {
+        "name": "Almási Dániel",
+        "title_hu": "Ügyvezető (MB Gépészet) \/ Besz. & Logisztika",
+        "title_en": "General Manager (MB Gépészet) \/ Purchasing and Logistics Manager",
+        "bio_hu": "Az MB Gépészet irányítása, valamint a vállalat logisztikai és beszerzési folyamatainak felügyelete.",
+        "bio_en": "Management of MB Gépészet and oversight of the company's logistics and procurement operations.",
+        "email": "info@mbrt.hu",
+        "icon": "fa-truck-loading",
+        "order": 4
+    }
+]

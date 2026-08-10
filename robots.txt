@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /szerkesztes.html
+Disallow: /szerkesztes-api.php
+Disallow: /scan.php
+Disallow: /_MB_Images/
+Disallow: /_MB_Popup/
+Disallow: /_MB_Mediatar/
+Disallow: /_MB_Karrier/
+Disallow: /_MB_Karbantartas/
+Disallow: /_MB_Vezetes/
+Disallow: /_MB_Config/
+
+Sitemap: https://www.mb2001.hu/sitemap.xml

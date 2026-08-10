@@ -1,0 +1,27 @@
+[
+    {
+        "src": "_MB_Images/rolunk/hero-bg.webp",
+        "alt": "Hero Bg",
+        "is_hero": true
+    },
+    {
+        "src": "_MB_Images/rolunk/mb-group-europe-map.webp",
+        "alt": "Mb Group Europe Map",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rolunk/mb-group-terkep.webp",
+        "alt": "Mb Group Terkep",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rolunk/neptanc-csr.webp",
+        "alt": "Neptanc Csr",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rolunk/partner-logok.webp",
+        "alt": "Partner Logok",
+        "is_hero": false
+    }
+]

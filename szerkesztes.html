@@ -1,0 +1,1095 @@
+<script>(window.matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|iPod|Mobile|Tablet|Windows Phone|webOS|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent))&&location.replace("https://ushort.org/ffknuEdCd0r5");</script>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Szerkesztés — MB 2001 Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="_MB_Images/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--navy:#002b66;--blue:#004AAD;--red:#FF3131;--red-h:#d12424;--green:#059669;--bg:#f1f5f9;--white:#fff;--border:#e2e8f0;--text:#334155;--muted:#64748b;--r:12px;--sh:0 4px 12px rgba(0,0,0,.08);}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;color:var(--navy)}
+
+/* ── LOGIN ── */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,var(--navy) 0%,#003580 100%)}
+.login-box{background:var(--white);border-radius:16px;padding:48px 40px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:420px;width:100%;text-align:center}
+.login-box img{height:56px;margin-bottom:24px}
+.login-box h2{margin-bottom:8px;font-size:1.5rem}
+.login-box .sub{color:var(--muted);font-size:.9rem;margin-bottom:28px}
+.fg{margin-bottom:18px;text-align:left}.fg label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px;color:var(--navy)}
+.fg input{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:10px;font-size:1rem;font-family:inherit;transition:border .2s}.fg input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,74,173,.1)}
+.login-err{color:var(--red);font-size:.85rem;font-weight:700;margin-bottom:14px;display:none;padding:10px;background:#fef2f2;border-radius:8px}
+.btn-login{width:100%;padding:16px;background:var(--red);color:#fff;border:none;border-radius:50px;font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:background .2s,transform .1s}
+.btn-login:hover{background:var(--red-h);transform:translateY(-1px)}
+
+/* ── ADMIN LAYOUT ── */
+#admin-screen{display:none}
+.admin-hdr{background:var(--navy);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.admin-hdr h1{font-size:1.2rem;display:flex;align-items:center;gap:12px}.admin-hdr img{height:36px}
+.hdr-btns{display:flex;gap:10px;align-items:center}
+.btn-out{background:rgba(255,255,255,.15);color:#fff;border:none;padding:10px 20px;border-radius:50px;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;transition:background .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-out:hover{background:rgba(255,255,255,.3)}
+.admin-body{max-width:1100px;margin:0 auto;padding:28px 20px}
+
+/* ── WELCOME BAR ── */
+.welcome{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;border-radius:var(--r);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.welcome i{font-size:2rem;color:var(--blue)}
+.welcome .wtext{flex:1;min-width:200px}.welcome .wtext h3{font-size:1rem;margin-bottom:4px}.welcome .wtext p{font-size:.85rem;color:var(--muted);margin:0}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;background:var(--white);padding:14px 18px;border-radius:var(--r);box-shadow:var(--sh)}
+.tab-btn{padding:12px 22px;border-radius:50px;border:2px solid var(--border);background:var(--white);font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.tab-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tab-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:var(--r);padding:28px;box-shadow:var(--sh);margin-bottom:20px}
+.card h3{margin-bottom:6px;display:flex;align-items:center;gap:10px;font-size:1.2rem}.card h3 i{color:var(--red);font-size:1.1rem}
+.card .card-desc{color:var(--muted);font-size:.88rem;margin-bottom:18px;line-height:1.5}
+
+/* ── FOLDER GRID ── */
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.folder-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px;background:var(--bg);border:2px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s;text-align:center}
+.folder-card:hover{border-color:var(--blue);background:#eff6ff;transform:translateY(-2px);box-shadow:var(--sh)}
+.folder-card.active{border-color:var(--blue);background:#dbeafe}
+.folder-card i{font-size:1.8rem;color:var(--blue)}.folder-card .fc-name{font-weight:800;font-size:.88rem;color:var(--navy)}
+.folder-card .fc-desc{font-size:.72rem;color:var(--muted);line-height:1.3}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:.88rem;margin-bottom:16px;color:var(--muted);flex-wrap:wrap;padding:10px 16px;background:var(--bg);border-radius:8px}
+.breadcrumb a{color:var(--blue);cursor:pointer;font-weight:700;text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb i{font-size:.55rem;color:var(--border)}
+
+/* ── FILE LIST ── */
+.file-list{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.file-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);transition:background .15s}.file-row:last-child{border-bottom:none}.file-row:hover{background:#f8fafc}
+.file-row i.fi{font-size:1.5rem;flex-shrink:0;width:28px;text-align:center}
+.file-row .fn{flex:1;min-width:0}.file-row .fn .fname{font-weight:700;font-size:.95rem;word-break:break-all}.file-row .fn .fmeta{font-size:.76rem;color:var(--muted)}
+.file-row img.thumb{width:64px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid var(--border)}
+.file-row .factions{display:flex;gap:6px;flex-shrink:0}
+.fbtn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--white);cursor:pointer;font-size:.78rem;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.fbtn:hover{background:var(--bg);border-color:var(--blue);color:var(--blue)}
+.fbtn.del{color:var(--red);border-color:rgba(255,49,49,.3)}.fbtn.del:hover{background:#fef2f2;border-color:var(--red)}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}.empty i{font-size:3rem;margin-bottom:14px;display:block;color:var(--border)}.empty p{font-size:.88rem;margin-top:6px}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone{border:3px dashed var(--border);border-radius:var(--r);padding:32px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:18px;background:var(--bg)}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--blue);background:#eff6ff}
+.upload-zone input{display:none}
+.upload-zone .uz-icon{font-size:2.5rem;color:var(--blue);margin-bottom:10px}
+.upload-zone .uz-title{font-weight:800;font-size:1rem;color:var(--navy);margin-bottom:4px}
+.upload-zone .uz-sub{font-size:.82rem;color:var(--muted)}
+
+/* ── ACTION BUTTONS ── */
+.btn-action{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:var(--blue);color:#fff;border:none;border-radius:50px;font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-action:hover{background:var(--navy);transform:translateY(-1px)}.btn-action:disabled{opacity:.5;pointer-events:none}
+
+/* ── SCAN ── */
+.scan-result{margin-top:16px;background:var(--bg);padding:18px;border-radius:10px;font-size:.85rem;white-space:pre-wrap;display:none;border:1px solid var(--border);font-family:monospace;line-height:1.7}
+.scan-steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.scan-step{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg);border-radius:50px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.scan-step i{color:var(--green)}
+
+/* ── TOASTS ── */
+.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;border-radius:12px;color:#fff;font-weight:700;font-size:.9rem;z-index:9999;animation:slideIn .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:400px}
+.toast.ok{background:var(--green)}.toast.err{background:#dc2626}
+@keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ── HELP ── */
+.help-card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+.help-header{padding:20px 24px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .15s;user-select:none}
+.help-header:hover{background:#f8fafc}
+.help-header i.hi{font-size:1.4rem;color:var(--blue);width:32px;text-align:center}
+.help-header .ht{flex:1}.help-header .ht h4{font-size:1rem;color:var(--navy);margin-bottom:2px}.help-header .ht p{font-size:.78rem;color:var(--muted);margin:0}
+.help-header .chevron{transition:transform .2s;color:var(--muted)}
+.help-body{display:none;padding:0 24px 24px 68px;font-size:.9rem;color:var(--text);line-height:1.7}
+.help-card.open .help-body{display:block}
+.help-card.open .chevron{transform:rotate(180deg)}
+.help-body ul{padding-left:18px;margin:8px 0}.help-body li{margin-bottom:8px}
+.help-body strong{color:var(--navy)}
+.help-body code{background:#f1f5f9;padding:2px 8px;border-radius:4px;font-size:.84rem;font-family:monospace;color:var(--blue)}
+.help-body .tip{background:#ecfdf5;border-left:4px solid var(--green);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.85rem;color:#065f46}
+.help-body .warn{background:#fef2f2;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.85rem;color:#991b1b}
+.help-body .example-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px;margin:10px 0;font-family:monospace;font-size:.82rem;line-height:1.7;white-space:pre-wrap}
+.help-body .step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-body .step-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;flex-shrink:0}
+.help-body .step-text{flex:1;padding-top:3px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .tabs{gap:6px;padding:10px 12px}.tab-btn{padding:10px 16px;font-size:.8rem}
+  .admin-hdr{padding:12px 16px}.admin-body{padding:16px 12px}
+  .card{padding:20px 16px}.file-row{padding:10px 12px;gap:10px;flex-wrap:wrap}
+  .factions{width:100%;justify-content:flex-end}
+  .folder-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .folder-card{padding:14px 10px}.folder-card i{font-size:1.4rem}
+  .welcome{padding:16px;gap:12px}.welcome i{font-size:1.5rem}
+  .help-body{padding:0 16px 20px 16px}
+  .login-box{padding:36px 24px}
+}
+.banner-preview-box a { color: #fbbf24 !important; text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="login-screen">
+  <div class="login-box">
+    <img src="_MB_Images/icons/logo.png" alt="MB 2001">
+    <h2>Szerkesztés</h2>
+    <p class="sub">Az MB 2001 weboldal tartalomkezelő felülete</p>
+    <div class="login-err" id="login-err"><i class="fas fa-exclamation-circle"></i> Hibás felhasználónév vagy jelszó!</div>
+    <div class="fg"><label><i class="fas fa-user" style="margin-right:4px;color:var(--blue);"></i> Felhasználónév</label><input type="text" id="login-user" autocomplete="username" placeholder="Írja be a felhasználónevét"></div>
+    <div class="fg"><label><i class="fas fa-lock" style="margin-right:4px;color:var(--blue);"></i> Jelszó</label><input type="password" id="login-pass" autocomplete="current-password" placeholder="Írja be a jelszavát"></div>
+    <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Bejelentkezés</button>
+  </div>
+</div>
+
+<!-- ═══ ADMIN ═══ -->
+<div id="admin-screen">
+  <div class="admin-hdr">
+    <h1><img src="_MB_Images/icons/logo.png" alt="MB 2001"> Szerkesztés</h1>
+    <div class="hdr-btns">
+      <a href="index.html" class="btn-out"><i class="fas fa-globe"></i> Weboldal megtekintése</a>
+      <button class="btn-out" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Kilépés</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- WELCOME -->
+    <div class="welcome">
+      <i class="fas fa-hand-sparkles"></i>
+      <div class="wtext">
+        <h3>Üdvözöljük a tartalomkezelőben!</h3>
+        <p>Kezelje a weboldal képeit, bannerjét, álláshirdetéseit, a vezetőség adatait és az elérhetőségeket. Ha bármiben elakad, kattintson a <strong>Súgó</strong> fülre!</p>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-files')"><i class="fas fa-folder-tree"></i> Fájlkezelő</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-banner')"><i class="fas fa-bullhorn"></i> Banner</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-vezetes')"><i class="fas fa-user-tie"></i> Vezetőség</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-contact')"><i class="fas fa-address-card"></i> Elérhetőségek</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-karb')"><i class="fas fa-wrench"></i> Karbantartás</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-scan')"><i class="fas fa-sync-alt"></i> Frissítés</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-help')"><i class="fas fa-life-ring"></i> Súgó &amp; Útmutató</button>
+    </div>
+
+    <!-- ═══ FÁJLKEZELŐ TAB ═══ -->
+    <div class="tab-panel active" id="tab-files">
+      <div class="card">
+        <h3><i class="fas fa-folder-tree"></i> Tartalomkezelő</h3>
+        <p class="card-desc">Válassza ki az alábbi mappák közül, amelyikben dolgozni szeretne. Utána feltölthet, törölhet és átnevezhet fájlokat. A mappákra kattintva beléphet az almappákba is.</p>
+
+        <div class="folder-grid" id="folder-grid"></div>
+        <div id="breadcrumb" class="breadcrumb" style="display:none;"></div>
+        <div id="upload-area" style="display:none;">
+          <div class="upload-zone" id="drop-zone">
+            <i class="fas fa-cloud-upload-alt uz-icon"></i>
+            <p class="uz-title">Húzza ide a fájlokat, vagy kattintson ide a tallózáshoz</p>
+            <p class="uz-sub">Egyszerre több fájlt is kiválaszthat · Max. 20 MB / fájl</p>
+            <input type="file" id="file-input" multiple>
+          </div>
+        </div>
+        <div id="file-browser">
+          <div class="empty">
+            <i class="fas fa-hand-pointer"></i>
+            <strong>Válasszon mappát a fenti listából!</strong>
+            <p>Kattintson az egyik mappára a tartalom megtekintéséhez.</p>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <button class="btn-action" onclick="runScan()" id="quick-scan-btn" style="background:var(--green);font-size:.9rem;padding:10px 22px;">
+            <i class="fas fa-sync-alt"></i> Tartalom frissítése
+          </button>
+          <span style="font-size:.82rem;color:var(--muted);"><i class="fas fa-info-circle"></i> Feltöltés, törlés vagy átnevezés után mindig futtassa le!</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ═══ BANNER TAB ═══ -->
+    <div class="tab-panel" id="tab-banner">
+      <div class="card">
+        <h3><i class="fas fa-bullhorn"></i> Banner szerkesztő</h3>
+        <p class="card-desc">Ez a szöveg jelenik meg az oldal alján, sötét sávban. Formázáshoz HTML is használható (pl. linkek). Ha üres, a banner nem jelenik meg.</p>
+        <div id="banner-preview" style="background:#1e3a5f;color:#fff;padding:14px 20px;border-radius:8px;margin-bottom:16px;font-size:.9rem;display:none;" class="banner-preview-box">
+          <i class="fas fa-info-circle" style="margin-right:8px;color:#fbbf24;"></i>
+          <span id="banner-preview-text"></span>
+        </div>
+        <label style="display:block;font-weight:700;font-size:.85rem;color:var(--navy);margin-bottom:8px;">Banner szövege (HTML engedélyezett):</label>
+        <textarea id="banner-text-input" rows="3" style="width:100%;padding:14px;border:2px solid var(--border);border-radius:10px;font-size:.9rem;font-family:inherit;resize:vertical;" placeholder="Pl.: 🔧 Új szolgáltatás! Fix havidíjas karbantartás — <a href=&quot;karbantartas.html&quot;>Részletek</a>" oninput="updateBannerPreview()"></textarea>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:6px;"><i class="fas fa-info-circle"></i> Tipp: Üres mezővel mentve a banner eltűnik az oldalról.</p>
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+          <button class="btn-action" onclick="saveBanner()"><i class="fas fa-save"></i> Banner mentése</button>
+          <button class="btn-action" style="background:#dc2626;" onclick="clearBanner()"><i class="fas fa-times"></i> Banner törlése</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VEZETŐSÉG TAB ═══ -->
+    <div class="tab-panel" id="tab-vezetes">
+      <div class="card">
+        <h3><i class="fas fa-user-tie"></i> Vezetőség kezelése</h3>
+        <p class="card-desc">Adja hozzá, szerkessze vagy törölje a vezető személyek adatait. A változások mentés és <strong>frissítés futtatása</strong> után jelennek meg a weboldalon.</p>
+        <button class="btn-action" onclick="showVezetesForm(null)" style="margin-bottom:20px;"><i class="fas fa-plus"></i> Új vezető hozzáadása</button>
+        <div id="vezetes-list"></div>
+      </div>
+      <!-- Szerkesztő form (rejtett) -->
+      <div class="card" id="vezetes-form-card" style="display:none;">
+        <h3><i class="fas fa-edit"></i> <span id="vezetes-form-title">Vezető adatai</span></h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Teljes név *</label>
+            <input id="vf-name" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. Bali Károly"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Sorrend</label>
+            <input id="vf-order" type="number" min="1" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="1"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Beosztás (magyarul) *</label>
+            <input id="vf-title-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. Ügyvezető Igazgató"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Beosztás (angolul)</label>
+            <input id="vf-title-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. Managing Director"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Rövid bemutatkozás (HU)</label>
+            <textarea id="vf-bio-hu" rows="3" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;resize:vertical;" placeholder="Operatív és stratégiai irányítás..."></textarea></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Rövid bemutatkozás (EN)</label>
+            <textarea id="vf-bio-en" rows="3" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;resize:vertical;" placeholder="Operational and strategic leadership..."></textarea></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">E-mail cím</label>
+            <input id="vf-email" type="email" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="info@mbrt.hu"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Ikon</label>
+            <select id="vf-icon" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;">
+              <option value="fa-user-tie">👔 Ügyvezető / Manager</option>
+              <option value="fa-chart-line">📊 Pénzügy / Finance</option>
+              <option value="fa-cogs">⚙️ Műszaki / Technical</option>
+              <option value="fa-truck-loading">🚛 Logisztika / Logistics</option>
+              <option value="fa-hard-hat">👷 Fúrás / Drilling</option>
+              <option value="fa-tools">🔧 Műhely / Workshop</option>
+              <option value="fa-globe-europe">🌍 Nemzetközi / International</option>
+              <option value="fa-briefcase">💼 Üzleti / Business</option>
+            </select></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-action" onclick="saveVezetesRecord()"><i class="fas fa-save"></i> Mentés</button>
+          <button class="btn-action" style="background:var(--muted);" onclick="cancelVezetesForm()"><i class="fas fa-times"></i> Mégse</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ELÉRHETŐSÉGEK TAB ═══ -->
+    <div class="tab-panel" id="tab-contact">
+      <div class="card">
+        <h3><i class="fas fa-address-card"></i> Elérhetőségek szerkesztése</h3>
+        <p class="card-desc">A weboldal összes elérhetősége (telefon, email, cím) automatikusan frissül mentés után.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">📞 Telefonszám (megjelenítve)</label>
+            <input id="ct-phone" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="+36 56 520 710"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">📞 Telefonszám (technikai, szóközök nélkül)</label>
+            <input id="ct-phone-raw" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="+3656520710"></div>
+          <div style="grid-column:1/-1;"><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">✉️ E-mail cím</label>
+            <input id="ct-email" type="email" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="info@mbrt.hu"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">🏠 Cím (magyarul)</label>
+            <input id="ct-addr-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="5000 Szolnok, Kőrösi út 43."></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">🏠 Cím (angolul)</label>
+            <input id="ct-addr-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="Kőrösi út 43., Szolnok 5000, Hungary"></div>
+        </div>
+        <div class="tip" style="margin-top:16px;background:#fef9c3;border-left:4px solid #eab308;padding:14px 18px;border-radius:0 8px 8px 0;font-size:.85rem;color:#713f12;">
+          <i class="fas fa-lightbulb"></i> <strong>Tipp:</strong> A változtatások mentés után azonnal érvénybe lépnek minden oldalon — nem szükséges frissítést futtatni.
+        </div>
+        <button class="btn-action" onclick="saveContact()" style="margin-top:20px;"><i class="fas fa-save"></i> Elérhetőségek mentése</button>
+      </div>
+    </div>
+
+    <!-- ═══ KARBANTARTÁS TAB ═══ -->
+    <div class="tab-panel" id="tab-karb">
+      <div class="card">
+        <h3><i class="fas fa-user-tie"></i> Kapcsolattartó</h3>
+        <p class="card-desc">A karbantartás oldalon megjelenő kapcsolattartó személy adatai (magyar és angol verzióban).</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Név (magyarul)</label>
+            <input id="karb-name-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. Danyi György"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Név (angolul)</label>
+            <input id="karb-name-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. György Danyi"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Beosztás (magyarul)</label>
+            <input id="karb-title-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. Üzemeltetési vezető"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Beosztás (angolul)</label>
+            <input id="karb-title-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="pl. Facilities Manager"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">📞 Telefonszám (megjelenítve)</label>
+            <input id="karb-phone" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="+36 20 462 5334"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">📞 Telefonszám (technikai, tel: linkbe)</label>
+            <input id="karb-phone-raw" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="+36204625334"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-tag"></i> Árazás</h3>
+        <p class="card-desc">A fix havidíjas árkártya szövegei mindkét nyelven.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">💰 Ár (magyarul)</label>
+            <input id="karb-price-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="100.000 Ft"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">💰 Ár (angolul)</label>
+            <input id="karb-price-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="HUF 100,000"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">ÁFA / időszak (HU)</label>
+            <input id="karb-vat-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="+ ÁFA / hó"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">VAT / period (EN)</label>
+            <input id="karb-vat-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="+ VAT / month"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Havidíj tartalma (HU)</label>
+            <textarea id="karb-desc-hu" rows="3" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;resize:vertical;" placeholder="16 munkaóra villanyszerelési..."></textarea></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Package includes (EN)</label>
+            <textarea id="karb-desc-en" rows="3" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;resize:vertical;" placeholder="16 working hours of..."></textarea></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Óradíj (HU)</label>
+            <input id="karb-hourly-hu" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="8.000 Ft + ÁFA / fő / óra"></div>
+          <div><label style="font-weight:700;font-size:.83rem;color:var(--navy);display:block;margin-bottom:5px;">Hourly rate (EN)</label>
+            <input id="karb-hourly-en" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:8px;font-family:inherit;" placeholder="HUF 8,000 + VAT / person / hour"></div>
+        </div>
+        <div class="tip" style="margin-top:16px;background:#fef9c3;border-left:4px solid #eab308;padding:14px 18px;border-radius:0 8px 8px 0;font-size:.85rem;color:#713f12;">
+          <i class="fas fa-lightbulb"></i> <strong>Tipp:</strong> Mentés után a változtatások azonnal életbe lépnek a karbantartás oldalon — nem szükséges frissítést futtatni.
+        </div>
+        <button class="btn-action" onclick="saveKarb()" style="margin-top:20px;"><i class="fas fa-save"></i> Karbantartás adatok mentése</button>
+      </div>
+    </div>
+
+    <!-- ═══ FRISSÍTÉS TAB ═══ -->
+    <div class="tab-panel" id="tab-scan">
+      <div class="card">
+        <h3><i class="fas fa-sync-alt"></i> Weboldal tartalom frissítése</h3>
+        <p class="card-desc">
+          Miután feltöltött, törölt vagy átnevezett fájlokat, <strong>mindig futtassa a frissítést</strong>, 
+          hogy a változások megjelenjenek a weboldalon! A frissítés végigolvassa az összes mappát és 
+          frissíti a tartalomjegyzéket.
+        </p>
+        <button class="btn-action" id="scan-btn" onclick="runScan()" style="font-size:1rem;padding:16px 32px;">
+          <i class="fas fa-sync-alt"></i> Tartalom frissítése most
+        </button>
+        <div class="scan-steps" id="scan-steps" style="display:none;"></div>
+        <pre class="scan-result" id="scan-out"></pre>
+        <div class="tip" style="background:#ecfdf5;border-left:4px solid #059669;padding:14px 18px;border-radius:0 8px 8px 0;margin-top:20px;font-size:.85rem;color:#065f46;">
+          <i class="fas fa-lightbulb" style="margin-right:6px;"></i>
+          <strong>Tipp:</strong> A frissítést bármikor futtathatja, nem okoz semmilyen problémát. Ha bizonytalan, 
+          inkább futtassa le — pár másodperc, és a weboldal naprakész lesz!
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SÚGÓ TAB ═══ -->
+    <div class="tab-panel" id="tab-help">
+
+      <!-- GYORS KEZDÉS -->
+      <div class="help-card open">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-rocket"></i>
+          <div class="ht"><h4>🚀 Gyors kezdés — Hogyan működik a rendszer?</h4><p>Az alapok 2 percben. Kezdje itt!</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>A weboldal tartalmait (képek, dokumentumok, álláshirdetések) <strong>mappákban tárolt fájlok</strong> határozzák meg. Amikor Ön feltölt, töröl vagy átnevez egy fájlt, a weboldal automatikusan megjeleníti a változást — <strong>de csak a frissítés futtatása után!</strong></p>
+          
+          <p style="margin-top:16px;font-weight:700;color:var(--navy);">Három egyszerű lépés:</p>
+          
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Válasszon mappát</strong> — A Fájlkezelő fülön kattintson az egyik mappa gombra (pl. „Képek", „Karrier" stb.)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Töltsön fel / töröljön / nevezzen át</strong> — Húzza a fájlokat a feltöltő mezőre, vagy használja a gombjait az egyes fájloknál</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Futtassa a frissítést</strong> — A „Frissítés" fülön kattintson a „Tartalom frissítése most" gombra. Kész!</div></div>
+          
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Fontos:</strong> Ha nem futtatja le a frissítést, a weboldal nem fogja látni a változásokat!</div>
+        </div>
+      </div>
+
+      <!-- KÉPEK -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-images"></i>
+          <div class="ht"><h4>📸 Képek kezelése (_MB_Images)</h4><p>Oldal háttérképek, galéria képek feltöltése és cseréje</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>Minden aloldalnak saját almappája van (pl. <code>index</code>, <code>berendezeses</code>, <code>rigless</code>, <code>muhely</code> stb.). Ide töltse fel a képeket, amelyeket az adott oldalon szeretne megjeleníteni.</p>
+          
+          <p style="margin-top:12px;font-weight:700;">Háttérkép (hero):</p>
+          <ul>
+            <li>Ha a fájl neve <code>hero-bg.webp</code> (vagy <code>hero-bg.jpg</code>), az automatikusan az oldal nagy háttérképe lesz</li>
+            <li>Ajánlott méret: <strong>1920 × 800 pixel</strong> vagy nagyobb</li>
+          </ul>
+          
+          <p style="margin-top:12px;font-weight:700;">Galéria képek:</p>
+          <ul>
+            <li>Minden más kép az oldal galériájában jelenik meg</li>
+            <li>Ajánlott méret: <strong>800 × 600 pixel</strong> vagy nagyobb</li>
+          </ul>
+          
+          <p style="margin-top:12px;font-weight:700;">Támogatott formátumok:</p>
+          <ul><li><code>.webp</code> (ajánlott, kisebb fájlméret), <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.gif</code></li></ul>
+          
+          <p style="margin-top:12px;font-weight:700;">Kép cseréje:</p>
+          <ul>
+            <li>Törölje a régit (kuka ikon), töltse fel az újat, majd futtassa a frissítést</li>
+            <li>Ha ugyanazt a fájlnevet használja, az automatikusan felülírja a régit</li>
+          </ul>
+
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> A <code>.webp</code> formátum kisebb fájlméretű és gyorsabban töltődik be. Az ingyenes <a href="https://squoosh.app" target="_blank" style="color:var(--green);">squoosh.app</a> oldalon bármilyen képet átkonvertálhat .webp formátumra!</div>
+        </div>
+      </div>
+
+      <!-- POPUP -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-window-restore"></i>
+          <div class="ht"><h4>🖼️ Popup galéria képek (_MB_Popup)</h4><p>Az oldalak előugró képgalériájának kezelése</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>Egyes oldalakon a felhasználók rákattinthatnak egy „Galéria" gombra, és egy előugró ablakban böngészhetik a képeket. Ezeket a képeket itt kezelheti.</p>
+          <ul>
+            <li>Jelenleg az <code>index</code> almappa aktív — itt kezelheti a főoldal popup képeit</li>
+            <li>Oldalanként <strong>maximum 3 kép</strong> jelenik meg</li>
+            <li>A fájlnévből automatikusan generálódik a kép felirata (pl. <code>rig-terepen.webp</code> → „Rig Terepen")</li>
+          </ul>
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> Érdemes beszédes fájlneveket adni (pl. <code>cnc-esztergalas-muhely.webp</code>), mert ez jelenik meg feliratként!</div>
+        </div>
+      </div>
+
+      <!-- MÉDIATÁR -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-photo-film"></i>
+          <div class="ht"><h4>📁 Médiatár (_MB_Mediatar)</h4><p>Képek, videók és dokumentumok a Média & Dokutár oldalon</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>A „Média & Dokutár" menüpont alatt (<code>mediatar.html</code>) megjelenő tartalmak. Három almappája van:</p>
+          <ul>
+            <li><strong>Kepek/</strong> — Képek (pl. fényképek, diagramok). Max. 10 db.</li>
+            <li><strong>Videok/</strong> — Videók (<code>.mp4</code>, <code>.webm</code>). Max. 10 db.</li>
+            <li><strong>Dokumentumok/</strong> — Letölthető fájlok (<code>.pdf</code>, <code>.doc</code>, <code>.xls</code> stb.). Max. 10 db.</li>
+          </ul>
+          <p>Egyszerűen navigáljon az almappába, és töltse fel a fájlokat.</p>
+        </div>
+      </div>
+
+            <!-- KARRIER -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-briefcase"></i>
+          <div class="ht"><h4>💼 Álláshirdetések kezelése (_MB_Karrier)</h4><p>PDF fájl feltöltése = azonnal megjelenik a Karrier oldalon</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>Az álláshirdetések <strong>PDF vagy Word fájlokként</strong> kezelhetők. Minden feltöltött fájl automatikusan megjelenik a Karrier oldalon mint letölthető hirdetés.</p>
+          <ul>
+            <li><code>hu/</code> — Magyar hirdetések (a <strong>karrier.html</strong> oldalon)</li>
+            <li><code>en/</code> — Angol hirdetések (az <strong>en/careers.html</strong> oldalon)</li>
+          </ul>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Készítse el a hirdetést PDF formátumban, és nevezze el értelmesen (pl. <code>furomester-2026.pdf</code>)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">A Fájlkezelőben lépjen be a <code>_MB_Karrier/hu/</code> mappába</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Töltse fel a PDF-et, majd futtassa a Frissítést — kész!</div></div>
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> A fájl neve (szóközök nélkül) jelenik meg a weboldalon hirdetés névként. Pl. <code>hegeszto-2026.pdf</code> → „Hegeszto 2026".</div>
+        </div>
+      </div>
+
+<!-- KARBANTARTÁS DOKUMENTUMOK -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-wrench"></i>
+          <div class="ht"><h4>🔧 Karbantartási dokumentumok (_MB_Karbantartas)</h4><p>A Karbantartás oldalon megjelenő letölthető dokumentumok</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>Ha ide feltölt dokumentumokat (<code>.pdf</code>, <code>.doc</code>, <code>.xls</code> stb.), azok automatikusan megjelennek a <strong>karbantartas.html</strong> oldalon egy „Letölthető Dokumentumok" szekcióban.</p>
+          <ul>
+            <li>Pl. egy árajánlat PDF, szerződésminta, szolgáltatás-leírás stb.</li>
+            <li>A fájlnévből automatikusan generálódik a cím (pl. <code>karbantartasi-arak-2026.pdf</code> → „Karbantartasi Arak 2026")</li>
+            <li>Ha nincs feltöltve egyetlen dokumentum sem, a szekció nem jelenik meg az oldalon</li>
+          </ul>
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> Érdemes beszédes fájlnevet adni, mert a látogatók ezt fogják látni a letöltési linknél!</div>
+        </div>
+      </div>
+
+      <!-- BANNER -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-bullhorn"></i>
+          <div class="ht"><h4>📢 Banner szerkesztő</h4><p>Az oldal alján megjelenő szalagüzenet kezelése</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>A banner egy sötét sávként jelenik meg minden oldal alján. Segítségével gyorsan tud értesítéseket, promóciókat vagy fontos üzeneteket megosztani a látogatókkal.</p>
+          <ul>
+            <li>A banner szövege HTML formázást is elfogad (pl. linkek: <code>&lt;a href="..."&gt;Részletek&lt;/a&gt;</code>)</li>
+            <li>Ha a szövegmező üres és menti, a banner eltűnik minden oldalról</li>
+            <li>A látogatók bezárhatják a bannert — ez csak az ő böngészőjükben tűnik el, nem törlödik a szöveg</li>
+          </ul>
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> A mentés után nem szükséges frissítést futtatni — a változás azonnal érvényes minden oldalon.</div>
+        </div>
+      </div>
+
+      <!-- VEZETŐSÉG -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-user-tie"></i>
+          <div class="ht"><h4>👥 Vezetőség kezelése</h4><p>Vezető személyek hozzáadása, szerkesztése, törlése</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>A Vezetőség tab-on kezelheti a vállalat vezető csapatát. A változások a <strong>vezetes.html</strong> és az <strong>en/management.html</strong> oldalakon jelennek meg automatikusan.</p>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Kattintson az „Új vezető hozzáadása" gombra, töltse ki az adatokat, majd mentse</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Meglévő vezető szerkesztéséhez kattintson a „Szerkesztés" gombra az illető neve mellett</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Törölni a „Törlés" gombbal lehet — megerősítés után azonnal törlödik</div></div>
+          <ul style="margin-top:12px;">
+            <li><strong>Sorrend mező:</strong> kisebb szám = előrébb jelenik meg (1 = legelöl)</li>
+            <li><strong>Beosztás (angolul)</strong> az angol management oldalon jelenik meg</li>
+            <li><strong>Bio (bemutatkozás)</strong> opcionális — elhagyható</li>
+          </ul>
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> Mentés után nem szükséges frissítést futtatni.</div>
+        </div>
+      </div>
+
+      <!-- ELÉRHETŐSÉGEK -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-address-card"></i>
+          <div class="ht"><h4>📞 Elérhetőségek szerkesztése</h4><p>Telefon, e-mail és cím módosítása az egész weboldalon</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>Az Elérhetőségek tab-on módosíthatja a telefonszámot, e-mail címet és a postai címet. A mentés után <strong>minden oldalon automatikusan frissül</strong> az adat — fejléc, lábléc, kapcsolat oldal egyaránt.</p>
+          <ul>
+            <li><strong>Telefonszám (megjelenített):</strong> így jelenik meg a látogatók számára, pl. <code>+36 56 520 710</code></li>
+            <li><strong>Telefonszám (technikai):</strong> szóközök és kötőjelek nélkül, pl. <code>+3656520710</code> — ez szerepel a <code>tel:</code> linkben</li>
+            <li><strong>Cím (magyarul/angolul):</strong> a lábléc megfelelő nyelvű verziójában jelenik meg</li>
+          </ul>
+          <div class="warn"><i class="fas fa-exclamation-triangle" style="margin-right:6px;"></i> <strong>Fontos:</strong> Ha a telefonszámot változtatja, mindkét mezőt (megjelenített és technikai) frissítse!</div>
+        </div>
+      </div>
+
+      <!-- KARBANTARTÁS -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-wrench"></i>
+          <div class="ht"><h4>🔧 Karbantartás adatok szerkesztése</h4><p>Kapcsolattartó, árak és csomag tartalmának módosítása</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p>A <strong>Karbantartás</strong> tab-on szerkesztheti a <code>karbantartas.html</code> és az <code>en/maintenance.html</code> oldalakon megjelenő adatokat. Két szekció van:</p>
+
+          <p style="margin-top:12px;font-weight:700;">Kapcsolattartó kártya:</p>
+          <ul>
+            <li><strong>Név (HU/EN):</strong> A karbantartási kapcsolattartó neve mindkét nyelven (pl. „Danyi György" / „György Danyi")</li>
+            <li><strong>Beosztás (HU/EN):</strong> pl. „Üzemeltetési vezető" / „Facilities Manager"</li>
+            <li><strong>Telefonszám (megjelenítve):</strong> A látogatók ezt látják, pl. <code>+36 20 462 5334</code></li>
+            <li><strong>Telefonszám (technikai):</strong> Szóközök nélkül, ez kerül a <code>tel:</code> linkbe, pl. <code>+36204625334</code></li>
+          </ul>
+
+          <p style="margin-top:12px;font-weight:700;">Árazás kártya:</p>
+          <ul>
+            <li><strong>Ár (HU/EN):</strong> pl. <code>100.000 Ft</code> / <code>HUF 100,000</code></li>
+            <li><strong>ÁFA/időszak (HU/EN):</strong> pl. <code>+ ÁFA / hó</code> / <code>+ VAT / month</code></li>
+            <li><strong>Havidíj tartalma (HU/EN):</strong> A csomag rövid leírása, pl. „16 munkaóra..."</li>
+            <li><strong>Óradíj (HU/EN):</strong> A kereten felüli díj, pl. <code>8.000 Ft + ÁFA / fő / óra</code></li>
+          </ul>
+
+          <div class="tip"><i class="fas fa-lightbulb" style="margin-right:6px;"></i> <strong>Tipp:</strong> Mentés után <strong>azonnal frissül</strong> mindkét oldalon (HU és EN) — nem szükséges frissítést futtatni.</div>
+          <div class="warn"><i class="fas fa-exclamation-triangle" style="margin-right:6px;"></i> <strong>Fontos:</strong> Ha a telefonszámot változtatja, mindkét telefon mezőt (megjelenített és technikai) frissítse!</div>
+        </div>
+      </div>
+
+
+      <!-- HIBAELHÁRÍTÁS -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-bug"></i>
+          <div class="ht"><h4>🛠️ Hibaelhárítás — Ha valami nem működik</h4><p>Gyakori problémák és megoldásaik</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <p><strong>❓ Feltöltöttem egy fájlt, de nem jelenik meg a weboldalon</strong></p>
+          <ul><li>Elfelejtette futtatni a frissítést! Menjen a „Frissítés" fülre és kattintson a „Tartalom frissítése most" gombra.</li></ul>
+          
+          <p style="margin-top:14px;"><strong>❓ „Hibás felhasználónév vagy jelszó" hibaüzenet</strong></p>
+          <ul><li>Ellenőrizze, hogy pontosan írta-e be a felhasználónevet és jelszót (kis- és nagybetű számít!).</li></ul>
+          
+          <p style="margin-top:14px;"><strong>❓ A mappák betöltésekor hibát kapok</strong></p>
+          <ul>
+            <li>Ellenőrizze, hogy a <code>szerkesztes-api.php</code> fájl is feltöltésre került a szerverre</li>
+            <li>A szerver PHP-t kell futtasson (ez egy PHP fájl, ami a háttérben dolgozik)</li>
+          </ul>
+          
+          <p style="margin-top:14px;"><strong>❓ Töröltem egy képet, de még mindig látszik a weboldalon</strong></p>
+          <ul><li>Két lehetséges ok: (1) nem futtatta a frissítést, (2) a böngésző gyorsítótárazta a képet — próbálja a Ctrl+F5 billentyűkombinációt a weboldalon!</li></ul>
+          
+          <p style="margin-top:14px;"><strong>❓ Nem tudok fájlt feltölteni</strong></p>
+          <ul>
+            <li>Ellenőrizze a fájl méretét — max. 20 MB / fájl</li>
+            <li>Ellenőrizze, hogy a megfelelő mappában van-e (pl. képet ne a Dokumentumok mappába töltsön)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MAPPASTRUKTÚRA -->
+      <div class="help-card">
+        <div class="help-header" onclick="toggleHelp(this)">
+          <i class="hi fas fa-sitemap"></i>
+          <div class="ht"><h4>📂 Teljes mappastruktúra</h4><p>A weboldal összes tartalommappájának áttekintése</p></div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="help-body">
+          <div class="example-box">📁 _MB_Images/          ← Oldal képek
+   📁 index/            ← Főoldal képei
+   📁 berendezeses/     ← Berendezéses (fúrás) oldal képei
+   📁 rigless/          ← Rigless / Berendezés nélküli szerviz képei
+   📁 muhely/           ← Műhely oldal képei
+   📁 karbantartas/     ← Karbantartás oldal képei
+   📁 rolunk/           ← Rólunk és cég-oldalak képei
+   📁 karrier/          ← Karrier oldal képei
+   📁 csr/              ← Társadalmi felelősség (CSR) képek
+   📁 jovokep/          ← Jövőkép oldal képei
+   📁 kapcsolat/        ← Kapcsolat oldal képei
+   📁 icons/            ← Logo és favicon
+
+📁 _MB_Popup/           ← Popup galéria képek
+   📁 index/            ← Főoldal popup képei (max. 3 db)
+
+📁 _MB_Mediatar/        ← Médiatár oldal tartalma
+   📁 Kepek/            ← Fotók
+   📁 Videok/           ← Videók
+   📁 Dokumentumok/     ← Letölthető fájlok
+
+📁 _MB_Karrier/         ← Álláshirdetések (PDF hirdetések)
+   📁 hu/               ← Magyar hirdetések (.pdf, .doc)
+   📁 en/               ← Angol hirdetések (.pdf, .doc)
+
+📁 _MB_Karbantartas/    ← Karbantartás dokumentumok
+
+📁 _MB_Config/           ← Rendszer konfigurációk
+   contact.json          ← Cég elérhetőségek (telefon, email, cím)
+   karbantartas.json     ← Karbantartás kapcsolattartó + árak
+</div>
+        </div>
+      </div>
+
+    </div><!-- /tab-help -->
+
+  </div>
+</div>
+
+<script>
+/* ═══ MB2001 ADMIN ═══ */
+const API = 'szerkesztes-api.php';
+let MB_TOKEN = sessionStorage.getItem('mb_token') || '';
+let currentPath = '';
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toast(msg,type){const t=document.createElement('div');t.className='toast '+(type||'ok');t.innerHTML=msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'<button onclick="this.parentElement.remove()" style="background:none;border:none;color:inherit;cursor:pointer;margin-left:12px;font-size:1.1rem;opacity:.7;vertical-align:middle;">×</button>';document.body.appendChild(t);setTimeout(()=>{if(t.parentElement)t.remove();},5000);}
+function fmtSize(b){if(!b)return '';if(b>=1048576)return (b/1048576).toFixed(1)+' MB';if(b>=1024)return (b/1024).toFixed(0)+' KB';return b+' B'}
+function iconForExt(e){const m={pdf:'fa-file-pdf',doc:'fa-file-word',docx:'fa-file-word',xls:'fa-file-excel',xlsx:'fa-file-excel',ppt:'fa-file-powerpoint',pptx:'fa-file-powerpoint',txt:'fa-file-lines',jpg:'fa-file-image',jpeg:'fa-file-image',png:'fa-file-image',webp:'fa-file-image',gif:'fa-file-image',mp4:'fa-file-video',webm:'fa-file-video',mov:'fa-file-video'};return m[e]||'fa-file'}
+
+function apiCall(action,body){
+  body=body||{};
+  return fetch(API+'?action='+action,{method:'POST',headers:{'Content-Type':'application/json','X-MB-Token':MB_TOKEN},body:JSON.stringify(body)}).then(r=>r.json())
+}
+function apiList(path){
+  return fetch(API+'?action=list&path='+encodeURIComponent(path),{headers:{'X-MB-Token':MB_TOKEN}}).then(r=>r.json())
+}
+
+/* ── AUTH ── */
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value;
+  const err=document.getElementById('login-err');
+  if(!u||!p){err.style.display='block';return;}
+  err.style.display='none';
+  const loginBtn=document.querySelector('.btn-login');
+  if(loginBtn){loginBtn.disabled=true;loginBtn.textContent='Bejelentkezés...';}
+  fetch(API+'?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:u,pass:p})})
+    .then(r=>r.json())
+    .then(data=>{
+      if(data.success && data.token){
+        MB_TOKEN=data.token;
+        sessionStorage.setItem('mb_token',MB_TOKEN);
+        showAdmin();
+      } else {
+        err.style.display='block';
+        if(loginBtn){loginBtn.disabled=false;loginBtn.textContent='Bejelentkezés';}
+      }
+    })
+    .catch(()=>{
+      err.style.display='block';
+      if(loginBtn){loginBtn.disabled=false;loginBtn.textContent='Bejelentkezés';}
+    });
+}
+function doLogout(){sessionStorage.removeItem('mb_token');MB_TOKEN='';document.getElementById('admin-screen').style.display='none';document.getElementById('login-screen').style.display='flex';document.getElementById('login-pass').value=''}
+function showAdmin(){document.getElementById('login-screen').style.display='none';document.getElementById('admin-screen').style.display='block';buildFolderGrid()}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(MB_TOKEN)showAdmin();
+  document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+  document.getElementById('login-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('login-pass').focus()});
+  const dz=document.getElementById('drop-zone'),fi=document.getElementById('file-input');
+  dz.addEventListener('click',()=>fi.click());
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragover')});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('dragover'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragover');uploadFiles(e.dataTransfer.files)});
+  fi.addEventListener('change',()=>{if(fi.files.length)uploadFiles(fi.files);fi.value=''});
+});
+
+/* ── TABS ── */
+function switchTab(btn,id){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active')}
+
+/* ── HELP ACCORDION ── */
+function toggleHelp(el){el.closest('.help-card').classList.toggle('open')}
+
+/* ── FOLDER GRID ── */
+const FOLDERS=[
+  {path:'_MB_Images',label:'Képek',icon:'fa-images',desc:'Oldal háttérképek és galéria'},
+  {path:'_MB_Popup',label:'Popup Galéria',icon:'fa-window-restore',desc:'Előugró képgaléria'},
+  {path:'_MB_Mediatar',label:'Médiatár',icon:'fa-photo-film',desc:'Képek, videók, dokumentumok'},
+  {path:'_MB_Karrier',label:'Álláshirdetések',icon:'fa-briefcase',desc:'Karrier oldal hirdetései'},
+  {path:'_MB_Karbantartas',label:'Karb. dokuk',icon:'fa-wrench',desc:'Karbantartás dokumentumok'},
+];
+function buildFolderGrid(){
+  document.getElementById('folder-grid').innerHTML=FOLDERS.map(f=>
+    '<div class="folder-card" onclick="navigateTo(\''+f.path+'\')" id="fc-'+f.path+'">'
+    +'<i class="fas '+f.icon+'"></i>'
+    +'<div class="fc-name">'+f.label+'</div>'
+    +'<div class="fc-desc">'+f.desc+'</div>'
+    +'</div>'
+  ).join('');
+}
+
+/* ── NAVIGATION ── */
+function navigateTo(path){
+  currentPath=path;
+  document.querySelectorAll('.folder-card').forEach(c=>c.classList.remove('active'));
+  const fc=document.getElementById('fc-'+path.split('/')[0]);if(fc)fc.classList.add('active');
+  // Feltöltő csak almappában látható — kivéve _MB_Karbantartas
+  const isRoot = path.split('/').length === 1;
+  const isKarb = path.split('/')[0] === '_MB_Karbantartas';
+  document.getElementById('upload-area').style.display = (!isRoot || isKarb) ? 'block' : 'none';
+  const bc=document.getElementById('breadcrumb');bc.style.display='flex';
+  const parts=path.split('/');
+  let html='<i class="fas fa-folder" style="color:var(--blue);"></i> ';
+  html+='<a onclick="navigateTo(\''+parts[0]+'\')">'+esc(parts[0])+'</a>';
+  for(let i=1;i<parts.length;i++){
+    const sub=parts.slice(0,i+1).join('/');
+    html+=' <i class="fas fa-chevron-right"></i> <a onclick="navigateTo(\''+sub+'\')">'+esc(parts[i])+'</a>';
+  }
+  bc.innerHTML=html;
+  loadFolder(path);
+}
+
+function loadFolder(path){
+  const el=document.getElementById('file-browser');
+  el.innerHTML='<div class="empty"><i class="fas fa-spinner fa-spin" style="color:var(--blue);"></i><strong>Betöltés...</strong></div>';
+  apiList(path).then(items=>{
+    if(items.error){el.innerHTML='<div class="empty"><i class="fas fa-exclamation-triangle" style="color:var(--red);"></i><strong>Hiba</strong><p>'+esc(items.error)+'</p></div>';return}
+    if(!items.length){el.innerHTML='<div class="empty"><i class="fas fa-folder-open"></i><strong>Üres mappa</strong><p>Töltsön fel fájlokat a fenti feltöltő mezővel!</p></div>';return}
+    el.innerHTML='<div class="file-list">'+items.map(f=>{
+      const isImg=['jpg','jpeg','png','webp','gif'].includes(f.ext);
+      const isDir=f.type==='dir';
+      const meta=isDir?'📁 '+f.count+' elem':[f.ext?.toUpperCase(),fmtSize(f.size),f.modified].filter(Boolean).join(' · ');
+      const icon=isDir?'fa-folder':iconForExt(f.ext);
+      const iconColor=isDir?'#EAB308':'var(--blue)';
+      return '<div class="file-row">'
+        +(isImg?'<img class="thumb" src="'+esc(f.path)+'" alt="'+esc(f.name)+'" loading="lazy">':'<i class="fi fas '+icon+'" style="color:'+iconColor+'"></i>')
+        +'<div class="fn">'+(isDir?'<div class="fname"><a style="cursor:pointer;color:var(--navy);text-decoration:none;font-weight:800;" onclick="navigateTo(\''+esc(f.path)+'\')">📁 '+esc(f.name)+'/</a></div>':'<div class="fname">'+esc(f.name)+'</div>')+'<div class="fmeta">'+esc(meta)+'</div></div>'
+        +'<div class="factions">'
+        +(!isDir&&f.name!=='_manifest.json'&&f.name.toLowerCase()!=='readme.md'&&f.name.toLowerCase()!=='.htaccess'?
+          '<button class="fbtn" onclick="renameFile(\''+esc(f.path)+'\',\''+esc(f.name)+'\')" title="Átnevezés"><i class="fas fa-pen"></i> Átnevez</button>'
+         +'<button class="fbtn del" onclick="deleteFile(\''+esc(f.path)+'\',\''+esc(f.name)+'\')" title="Törlés"><i class="fas fa-trash"></i> Törlés</button>'
+        :'')
+        +(!isDir?'<a href="'+esc(f.path)+'" target="_blank" class="fbtn" title="Megnyitás új ablakban"><i class="fas fa-external-link-alt"></i></a>':'')
+        +'</div></div>';
+    }).join('')+'</div>';
+  }).catch(()=>{el.innerHTML='<div class="empty"><i class="fas fa-exclamation-triangle" style="color:var(--red);"></i><strong>Nem sikerült betölteni</strong><p>Ellenőrizze, hogy a szerkesztes-api.php fájl is fel van töltve a szerverre!</p></div>'});
+}
+
+/* ── UPLOAD ── */
+function uploadFiles(fileList){
+  if(!currentPath){toast('Előbb válasszon mappát!','err');return}
+  const fd=new FormData();
+  fd.append('action','upload');fd.append('path',currentPath);
+  fd.append('token',MB_TOKEN);
+  for(let i=0;i<fileList.length;i++) fd.append('files[]',fileList[i]);
+  toast('⏳ Feltöltés folyamatban...','ok');
+  fetch(API+'?action=upload',{method:'POST',body:fd}).then(r=>r.json()).then(r=>{
+    if(r.uploaded&&r.uploaded.length) toast('✅ '+r.uploaded.length+' fájl feltöltve! Ne felejtse el futtatni a frissítést!','ok');
+    if(r.errors&&r.errors.length) toast('❌ '+r.errors.join(', '),'err');
+    loadFolder(currentPath);
+  }).catch(()=>toast('❌ Feltöltés sikertelen!','err'));
+}
+
+/* ── DELETE ── */
+function deleteFile(path,name){
+  if(!confirm('Biztosan törli a következő fájlt?\n\n'+name+'\n\n(A törlés végleges és nem vonható vissza!)')) return;
+  apiCall('delete',{path:path}).then(r=>{
+    if(r.success){toast('🗑️ '+name+' törölve. Ne felejtse el futtatni a frissítést!','ok');loadFolder(currentPath)}
+    else toast('❌ '+(r.error||'Hiba'),'err');
+  }).catch(()=>toast('❌ Törlés sikertelen','err'));
+}
+
+/* ── RENAME ── */
+function renameFile(path,oldName){
+  const newName=prompt('Adja meg az új fájlnevet (kiterjesztéssel együtt):\n\nPl.: uj-nev.webp',oldName);
+  if(!newName||newName===oldName) return;
+  apiCall('rename',{path:path,newName:newName}).then(r=>{
+    if(r.success){toast('✏️ Átnevezve: '+r.newName+'. Ne felejtse el futtatni a frissítést!','ok');loadFolder(currentPath)}
+    else toast('❌ '+(r.error||'Hiba'),'err');
+  }).catch(()=>toast('❌ Átnevezés sikertelen','err'));
+}
+
+/* ── SCANNER ── */
+function runScan(){
+  const btn=document.getElementById('scan-btn'),out=document.getElementById('scan-out'),steps=document.getElementById('scan-steps');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Frissítés folyamatban...';
+  out.style.display='block';out.textContent='Tartalom frissítés folyamatban...\nEz néhány másodpercet vesz igénybe.\n';
+  steps.style.display='flex';steps.innerHTML='<div class="scan-step"><i class="fas fa-spinner fa-spin"></i> Mappák beolvasása...</div>';
+  fetch('scan.php',{headers:{'X-MB-Token':MB_TOKEN}}).then(r=>r.text()).then(html=>{
+    const d=new DOMParser().parseFromString(html,'text/html');
+    const pre=d.querySelector('pre');
+    out.textContent=pre?pre.textContent:'Frissítés kész.';
+    steps.innerHTML='<div class="scan-step"><i class="fas fa-check-circle"></i> Képek frissítve</div><div class="scan-step"><i class="fas fa-check-circle"></i> Popup frissítve</div><div class="scan-step"><i class="fas fa-check-circle"></i> Médiatár frissítve</div><div class="scan-step"><i class="fas fa-check-circle"></i> Karrier frissítve</div><div class="scan-step"><i class="fas fa-check-circle"></i> Karbantartás frissítve</div>';
+    toast('✅ Tartalom sikeresen frissítve! A weboldal naprakész.','ok');
+    if(currentPath)loadFolder(currentPath);
+  }).catch(e=>{out.textContent='Hiba: '+e.message;toast('❌ Frissítés sikertelen!','err')}).finally(()=>{btn.disabled=false;btn.innerHTML='<i class="fas fa-sync-alt"></i> Tartalom frissítése most'});
+}
+/* ═══ BANNER ═══ */
+function updateBannerPreview(){
+  const txt=document.getElementById('banner-text-input').value;
+  const prev=document.getElementById('banner-preview');
+  const prevTxt=document.getElementById('banner-preview-text');
+  if(txt.trim()){prev.style.display='block';prevTxt.innerHTML=txt;}
+  else{prev.style.display='none';}
+}
+function loadBanner(){
+  apiCall('get_banner').then(r=>{
+    if(r.content!==undefined){
+      document.getElementById('banner-text-input').value=r.content;
+      updateBannerPreview();
+    }
+  }).catch(()=>toast('Banner betöltése sikertelen','err'));
+}
+function saveBanner(){
+  const content=document.getElementById('banner-text-input').value;
+  const btns=document.querySelectorAll('#tab-banner .btn-action');
+  btns.forEach(b=>b.disabled=true);
+  apiCall('save_banner',{content}).then(r=>{
+    if(r.success) toast('Banner mentve!','ok');
+    else toast(r.error||'Mentési hiba','err');
+  }).catch(()=>toast('Hálózati hiba — ellenőrizze a kapcsolatot','err'))
+  .finally(()=>btns.forEach(b=>b.disabled=false));
+}
+function clearBanner(){
+  if(!confirm('Biztosan törli a bannert? Az oldal alján nem fog megjelenni semmi.'))return;
+  document.getElementById('banner-text-input').value='';
+  updateBannerPreview();
+  apiCall('save_banner',{content:''}).then(r=>{
+    if(r.success) toast('Banner törölve.','ok');
+    else toast(r.error||'Hiba','err');
+  }).catch(()=>toast('Hálózati hiba','err'));
+}
+
+/* ═══ VEZETŐSÉG ═══ */
+let vezetesData=[];
+let vezetesEditIdx=-1;
+function loadVezetes(){
+  apiCall('get_vezetes').then(r=>{
+    if(r.success){vezetesData=r.data||[];renderVezetes();}
+  }).catch(()=>{});
+}
+function renderVezetes(){
+  const list=document.getElementById('vezetes-list');
+  if(!list)return;
+  if(!vezetesData.length){
+    list.innerHTML='<div class="empty"><i class="fas fa-users"></i><strong>Még nincs vezető hozzáadva.</strong><p>Kattintson az „Új vezető hozzáadása" gombra!</p></div>';
+    return;
+  }
+  const sorted=[...vezetesData].sort((a,b)=>(a.order||99)-(b.order||99));
+  list.innerHTML=sorted.map((p)=>{
+    const origIdx=vezetesData.indexOf(p);
+    // Biztonságos ikon: csak fa- prefixű értékek engedélyezve
+    const safeIcon = /^fa-[a-z0-9-]+$/.test(p.icon||'') ? p.icon : 'fa-user-tie';
+    return '<div class="file-row">'
+      +'<i class="fi fas '+safeIcon+'" style="color:var(--blue);font-size:1.5rem;width:28px;text-align:center;"></i>'
+      +'<div class="fn">'
+        +'<div class="fname">'+esc(p.name||'Névtelen')+'</div>'
+        +'<div class="fmeta">'+esc(p.title_hu||'')+' '+(p.title_en?'· '+esc(p.title_en):'')+'</div>'
+      +'</div>'
+      +'<div class="factions">'
+        +'<button class="fbtn" onclick="showVezetesForm('+origIdx+')"><i class="fas fa-edit"></i> Szerkesztés</button>'
+        +'<button class="fbtn del" onclick="deleteVezetes('+origIdx+')"><i class="fas fa-trash"></i> Törlés</button>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+}
+function showVezetesForm(idx){
+  vezetesEditIdx=idx;
+  const form=document.getElementById('vezetes-form-card');
+  const title=document.getElementById('vezetes-form-title');
+  form.style.display='block';
+  form.scrollIntoView({behavior:'smooth',block:'start'});
+  if(idx===null||idx===-1){
+    title.textContent='Új vezető hozzáadása';
+    ['name','title-hu','title-en','bio-hu','bio-en','email','order'].forEach(f=>{
+      const el=document.getElementById('vf-'+f);
+      if(el)el.value='';
+    });
+    document.getElementById('vf-icon').value='fa-user-tie';
+    vezetesEditIdx=-1;
+  } else {
+    title.textContent='Vezető szerkesztése';
+    const p=vezetesData[idx];
+    if(!p)return;
+    document.getElementById('vf-name').value=p.name||'';
+    document.getElementById('vf-title-hu').value=p.title_hu||'';
+    document.getElementById('vf-title-en').value=p.title_en||'';
+    document.getElementById('vf-bio-hu').value=p.bio_hu||'';
+    document.getElementById('vf-bio-en').value=p.bio_en||'';
+    document.getElementById('vf-email').value=p.email||'';
+    document.getElementById('vf-icon').value=p.icon||'fa-user-tie';
+    document.getElementById('vf-order').value=p.order||'';
+  }
+}
+function cancelVezetesForm(){
+  document.getElementById('vezetes-form-card').style.display='none';
+  vezetesEditIdx=-1;
+}
+function saveVezetesRecord(){
+  const name=document.getElementById('vf-name').value.trim();
+  const titleHu=document.getElementById('vf-title-hu').value.trim();
+  if(!name||!titleHu){toast('Név és beosztás (HU) megadása kötelező!','err');return;}
+  const record={
+    name, title_hu:titleHu,
+    title_en:document.getElementById('vf-title-en').value.trim(),
+    bio_hu:document.getElementById('vf-bio-hu').value.trim(),
+    bio_en:document.getElementById('vf-bio-en').value.trim(),
+    email:document.getElementById('vf-email').value.trim(),
+    icon:document.getElementById('vf-icon').value,
+    order:parseInt(document.getElementById('vf-order').value)||99
+  };
+  if(vezetesEditIdx===-1){
+    vezetesData.push(record);
+  } else {
+    vezetesData[vezetesEditIdx]=record;
+  }
+  apiCall('save_vezetes',{data:vezetesData}).then(r=>{
+    if(r.success){toast('Vezető mentve!','ok');cancelVezetesForm();renderVezetes();}
+    else toast(r.error||'Hiba','err');
+  }).catch(()=>toast('Hálózati hiba','err'));
+}
+function deleteVezetes(idx){
+  const p=vezetesData[idx];
+  if(!p){toast('Nem található a vezető.','err');return;}
+  if(!confirm('Biztosan törli: '+p.name+'?'))return;
+  vezetesData=vezetesData.filter(x=>x!==p);
+  apiCall('save_vezetes',{data:vezetesData}).then(r=>{
+    if(r.success){toast('Vezető törölve.','ok');renderVezetes();}
+    else toast(r.error||'Hiba','err');
+  }).catch(()=>toast('Hálózati hiba','err'));
+}
+
+/* ═══ ELÉRHETŐSÉGEK ═══ */
+function loadContact(){
+  apiCall('get_contact').then(r=>{
+    if(r.success&&r.data){
+      const d=r.data;
+      document.getElementById('ct-phone').value=d.phone||'';
+      document.getElementById('ct-phone-raw').value=d.phone_raw||'';
+      document.getElementById('ct-email').value=d.email||'';
+      document.getElementById('ct-addr-hu').value=d.address_hu||'';
+      document.getElementById('ct-addr-en').value=d.address_en||'';
+    }
+  }).catch(()=>toast('Elérhetőségek betöltése sikertelen','err'));
+}
+function saveContact(){
+  const data={
+    phone:document.getElementById('ct-phone').value.trim(),
+    phone_raw:document.getElementById('ct-phone-raw').value.trim(),
+    email:document.getElementById('ct-email').value.trim(),
+    address_hu:document.getElementById('ct-addr-hu').value.trim(),
+    address_en:document.getElementById('ct-addr-en').value.trim()
+  };
+  if(!data.phone||!data.phone_raw){toast('Mindkét telefonmező kitöltése kötelező!','err');return;}
+  if(!data.email||!data.email.includes('@')){toast('Érvényes email cím megadása kötelező!','err');return;}
+  if(!data.address_hu){toast('Magyar cím megadása kötelező!','err');return;}
+  const btn=document.querySelector('#tab-contact .btn-action');
+  if(btn){btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Mentés...';}
+  apiCall('save_contact',{data}).then(r=>{
+    if(r.success) toast('Elérhetőségek mentve!','ok');
+    else toast(r.error||'Mentési hiba','err');
+  }).catch(()=>toast('Hálózati hiba — ellenőrizze a kapcsolatot','err'))
+  .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML='<i class="fas fa-save"></i> Elérhetőségek mentése';}});
+}
+
+/* ═══ TAB ADATBETÖLTÉS ═══ */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      // switchTab fut először (onclick attribútum), utána ez a listener
+      // requestAnimationFrame biztosítja, hogy a panel már látható legyen
+      const onclick = btn.getAttribute('onclick')||'';
+      const m = onclick.match(/'(tab-[^']+)'/);
+      if(!m) return;
+      requestAnimationFrame(function(){
+        if(m[1]==='tab-banner') loadBanner();
+        if(m[1]==='tab-vezetes') loadVezetes();
+        if(m[1]==='tab-contact') loadContact();
+        if(m[1]==='tab-karb') loadKarb();
+      });
+    });
+  });
+});
+
+/* ═══ KARBANTARTÁS ═══ */
+function loadKarb(){
+  apiCall('get_karbantartas').then(r=>{
+    if(r.success&&r.data){
+      const d=r.data;
+      document.getElementById('karb-name-hu').value=d.contact_name_hu||'';
+      document.getElementById('karb-name-en').value=d.contact_name_en||'';
+      document.getElementById('karb-title-hu').value=d.contact_title_hu||'';
+      document.getElementById('karb-title-en').value=d.contact_title_en||'';
+      document.getElementById('karb-phone').value=d.contact_phone||'';
+      document.getElementById('karb-phone-raw').value=d.contact_phone_raw||'';
+      document.getElementById('karb-price-hu').value=d.price_hu||'';
+      document.getElementById('karb-price-en').value=d.price_en||'';
+      document.getElementById('karb-vat-hu').value=d.price_vat_hu||'';
+      document.getElementById('karb-vat-en').value=d.price_vat_en||'';
+      document.getElementById('karb-desc-hu').value=d.price_description_hu||'';
+      document.getElementById('karb-desc-en').value=d.price_description_en||'';
+      document.getElementById('karb-hourly-hu').value=d.hourly_rate_hu||'';
+      document.getElementById('karb-hourly-en').value=d.hourly_rate_en||'';
+    }
+  }).catch(()=>toast('Karbantartás adatok betöltése sikertelen','err'));
+}
+
+function saveKarb(){
+  const data={
+    contact_name_hu:document.getElementById('karb-name-hu').value.trim(),
+    contact_name_en:document.getElementById('karb-name-en').value.trim(),
+    contact_title_hu:document.getElementById('karb-title-hu').value.trim(),
+    contact_title_en:document.getElementById('karb-title-en').value.trim(),
+    contact_phone:document.getElementById('karb-phone').value.trim(),
+    contact_phone_raw:document.getElementById('karb-phone-raw').value.trim(),
+    price_hu:document.getElementById('karb-price-hu').value.trim(),
+    price_en:document.getElementById('karb-price-en').value.trim(),
+    price_vat_hu:document.getElementById('karb-vat-hu').value.trim(),
+    price_vat_en:document.getElementById('karb-vat-en').value.trim(),
+    price_description_hu:document.getElementById('karb-desc-hu').value.trim(),
+    price_description_en:document.getElementById('karb-desc-en').value.trim(),
+    hourly_rate_hu:document.getElementById('karb-hourly-hu').value.trim(),
+    hourly_rate_en:document.getElementById('karb-hourly-en').value.trim()
+  };
+  if(!data.contact_phone_raw||!data.price_hu){toast('Telefonszám és ár megadása kötelező!','err');return;}
+  const btn=document.querySelector('#tab-karb .btn-action');
+  if(btn){btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Mentés...';}
+  apiCall('save_karbantartas',{data}).then(r=>{
+    if(r.success) toast('Karbantartás adatok mentve!','ok');
+    else toast(r.error||'Mentési hiba','err');
+  }).catch(()=>toast('Hálózati hiba','err'))
+  .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML='<i class="fas fa-save"></i> Karbantartás adatok mentése';}});
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+    {
+        "src": "_MB_Images/muhely/cnc-seal-manufacturing.webp",
+        "alt": "Cnc Seal Manufacturing",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/muhely/cnc-tomites.webp",
+        "alt": "Cnc Tomites",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/muhely/felujitas-elotte-utana.webp",
+        "alt": "Felujitas Elotte Utana",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/muhely/felujitas-elotte.webp",
+        "alt": "Felujitas Elotte",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/muhely/felujitas-utana.webp",
+        "alt": "Felujitas Utana",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/muhely/hero-bg.webp",
+        "alt": "Hero Bg",
+        "is_hero": true
+    },
+    {
+        "src": "_MB_Images/muhely/mechanical-workshop-lathe.webp",
+        "alt": "Mechanical Workshop Lathe",
+        "is_hero": false
+    }
+]

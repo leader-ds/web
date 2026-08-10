@@ -1,0 +1,62 @@
+[
+    {
+        "src": "_MB_Images/berendezeses/drilling-rig-field-blue-sky.webp",
+        "alt": "Drilling Rig Field Blue Sky",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/drilling-rig-green-yellow.webp",
+        "alt": "Drilling Rig Green Yellow",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/hero-bg.webp",
+        "alt": "Hero Bg",
+        "is_hero": true
+    },
+    {
+        "src": "_MB_Images/berendezeses/iszap-rendszer.webp",
+        "alt": "Iszap Rendszer",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/mud-tank-system-bm3.webp",
+        "alt": "Mud Tank System Bm3",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/rig-alkony.webp",
+        "alt": "Rig Alkony",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/rig-csarnokban.webp",
+        "alt": "Rig Csarnokban",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/rig-terepen.webp",
+        "alt": "Rig Terepen",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/rig22.webp",
+        "alt": "Rig22",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/rig47.webp",
+        "alt": "Rig47",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/rig49.webp",
+        "alt": "Rig49",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/berendezeses/shale-shaker-mud-system.webp",
+        "alt": "Shale Shaker Mud System",
+        "is_hero": false
+    }
+]

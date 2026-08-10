@@ -1,0 +1,17 @@
+[
+    {
+        "src": "_MB_Images/karbantartas/hero-bg.webp",
+        "alt": "Hero Bg",
+        "is_hero": true
+    },
+    {
+        "src": "_MB_Images/karbantartas/residential-maintenance-service.webp",
+        "alt": "Residential Maintenance Service",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/karbantartas/social-og.jpg",
+        "alt": "Social Og",
+        "is_hero": false
+    }
+]

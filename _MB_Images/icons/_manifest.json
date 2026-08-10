@@ -1,0 +1,17 @@
+[
+    {
+        "src": "_MB_Images/icons/icon-192.png",
+        "alt": "Icon 192",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/icons/icon-512.png",
+        "alt": "Icon 512",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/icons/logo.png",
+        "alt": "Logo",
+        "is_hero": false
+    }
+]

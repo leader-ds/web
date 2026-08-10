@@ -1,0 +1,42 @@
+[
+    {
+        "src": "_MB_Images/rigless/coiled-tubing-unit-ct3.webp",
+        "alt": "Coiled Tubing Unit Ct3",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rigless/csovezesi-munka.webp",
+        "alt": "Csovezesi Munka",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rigless/ct3-truck.webp",
+        "alt": "Ct3 Truck",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rigless/gozkazan-kraz.webp",
+        "alt": "Gozkazan Kraz",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rigless/hero-bg.webp",
+        "alt": "Hero Bg",
+        "is_hero": true
+    },
+    {
+        "src": "_MB_Images/rigless/kompresszor-faun.webp",
+        "alt": "Kompresszor Faun",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rigless/n2-service.webp",
+        "alt": "N2 Service",
+        "is_hero": false
+    },
+    {
+        "src": "_MB_Images/rigless/szivattyu-aggregator.webp",
+        "alt": "Szivattyu Aggregator",
+        "is_hero": false
+    }
+]

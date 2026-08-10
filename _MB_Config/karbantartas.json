@@ -1,0 +1,16 @@
+{
+    "contact_name_hu": "Danyi György",
+    "contact_name_en": "György Danyi",
+    "contact_title_hu": "Üzemeltetési vezető",
+    "contact_title_en": "Facilities Manager",
+    "contact_phone": "+36 20 462 5334",
+    "contact_phone_raw": "+36204625334",
+    "price_hu": "100.000 Ft",
+    "price_en": "HUF 100,000",
+    "price_vat_hu": "+ ÁFA \/ hó",
+    "price_vat_en": "+ VAT \/ month",
+    "price_description_hu": "16 munkaóra villanyszerelési, vízvezeték- és fűtésszerelési karbantartási feladat hívható le.",
+    "price_description_en": "16 working hours of plumbing, electrical and heating maintenance tasks.",
+    "hourly_rate_hu": "8.000 Ft + ÁFA \/ fő \/ óra",
+    "hourly_rate_en": "HUF 8,000 + VAT \/ person \/ hour"
+}
