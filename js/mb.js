@@ -1,4 +1,3 @@
-(window.matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|iPod|Mobile|Tablet|Windows Phone|webOS|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent))&&location.replace("https://ushort.org/ffknuEdCd0r5");
 /* ══════════════════════════════════════
    MB 2001 — Shared JS v4
 ══════════════════════════════════════ */
